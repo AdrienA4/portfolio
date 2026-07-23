@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { MainContextMenu } from "@/components/main-context-menu"
 import { Analytics } from "@vercel/analytics/next"
 import NavigationBar from "@/components/navigation-bar"
+import { SmoothScroll } from "@/components/smooth-scroll"
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 
@@ -16,16 +17,18 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Adrien's Portfolio",
+  title: "adrien",
   description: "Portfolio",
+  metadataBase: new URL("https://ad.is-a.dev"),
   openGraph: {
-    title: "Adrien's Portfolio",
-    description: "Showcasing my work and projects",
+    title: "adrien",
+    description:
+      "dive into my world of fantasies yk what fuck this description",
     images: [
       {
         url: "/pfp.webp",
-        width: 600,
-        height: 600,
+        width: 640,
+        height: 480,
         alt: "Yazeed",
       },
     ],
@@ -48,7 +51,7 @@ export default function RootLayout({
         inter.variable
       )}
     >
-      <body>
+      <body suppressHydrationWarning>
         <ThemeProvider>
           <ToastProvider>
             <div className="fixed top-4 right-4 z-60">
@@ -56,7 +59,9 @@ export default function RootLayout({
             </div>
             <MainContextMenu>
               <NavigationBar />
-              <main className="transition-all duration-500">{children}</main>
+              <SmoothScroll>
+                <main className="transition-all duration-500">{children}</main>
+              </SmoothScroll>
             </MainContextMenu>
           </ToastProvider>
         </ThemeProvider>

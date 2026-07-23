@@ -2,14 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-::selection {
-  background-color: wheat !important;
-  color: black !important;
-}
-::-moz-selection {
-  background-color: wheat !important;
-  color: black !important;
-}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -79,7 +71,7 @@
 }
 
 .dark {
-  --background: #111111;
+  --background: rgba(16, 18, 18, 1);
   --foreground: #ffffff;
   --card: #181818;
   --card-foreground: #ffffff;
@@ -121,7 +113,6 @@
 }
 html {
   scroll-behavior: smooth;
-  -webkit-user-drag: none;
   -webkit-scrollbar-width: none;
   scrollbar-width: none;
 
@@ -138,4 +129,29 @@ html {
 
 html {
   scroll-behavior: smooth;
+}
+
+p, h2, h3, h4, h5, h6, li, label, td, th, blockquote, figcaption {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+::selection {
+  color: #222222;
+  background: #e6e5e5;
+}
+
+::-moz-selection {
+  color: #222222;
+  background: #e6e5e5;
+}
+
+.dark ::selection {
+  color: #d4d4d4;
+  background: #2a2a2a;
+}
+
+.dark ::-moz-selection {
+  color: #d4d4d4;
+  background: #2a2a2a;
 }

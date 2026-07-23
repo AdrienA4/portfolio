@@ -5,8 +5,7 @@ import { MonitorCogIcon, MoonStarIcon, SunIcon } from "lucide-react"
 import { motion } from "framer-motion"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-
-type ThemeValue = "system" | "light" | "dark"
+import { getThemeValue, type ThemeValue } from "@/lib/theme"
 
 const THEME_OPTIONS = [
   {
@@ -38,10 +37,7 @@ export function ToggleTheme() {
     return <div className="flex h-8 w-24" />
   }
 
-  const activeTheme: ThemeValue =
-    theme === "light" || theme === "dark" || theme === "system"
-      ? theme
-      : "system"
+  const activeTheme = getThemeValue(theme)
 
   return (
     <motion.div
@@ -71,7 +67,7 @@ export function ToggleTheme() {
           {activeTheme === option.value && (
             <motion.div
               layoutId="theme-option"
-              transition={{ duration: 0 }}
+              transition={{ type: "spring", bounce: 0.1, duration: 0.75 }}
               className="absolute inset-0 rounded-md border border-muted-foreground/50"
             />
           )}

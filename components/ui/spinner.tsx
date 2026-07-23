@@ -1,11 +1,11 @@
-import styled from "styled-components";
-import type { CSSProperties } from "react";
+import styled from "styled-components"
+import type { CSSProperties } from "react"
 
-type SpinnerSize = "xs" | "sm" | "md" | "lg" | "s" | "z";
+type SpinnerSize = "xs" | "sm" | "md" | "lg" | "s" | "z"
 
 interface LoaderProps {
-  size?: SpinnerSize;
-  color?: string;
+  size?: SpinnerSize
+  color?: string
 }
 
 const sizeMap: Record<SpinnerSize, number> = {
@@ -15,7 +15,7 @@ const sizeMap: Record<SpinnerSize, number> = {
   sm: 36,
   md: 54,
   lg: 72,
-};
+}
 
 const Loader = ({ size = "md", color = "rgb(128, 128, 128)" }: LoaderProps) => {
   return (
@@ -42,8 +42,8 @@ const Loader = ({ size = "md", color = "rgb(128, 128, 128)" }: LoaderProps) => {
         <div className="bar12" />
       </div>
     </StyledWrapper>
-  );
-};
+  )
+}
 
 const StyledWrapper = styled.div`
   --spinner-size: 54px;
@@ -144,6 +144,6 @@ const StyledWrapper = styled.div`
     transform: rotate(330deg) translate(0, -130%);
     animation-delay: -0.1s;
   }
-`;
+`
 
-export default Loader;
+export default Loader

@@ -23,26 +23,25 @@ export function TransitionLink({
     e.preventDefault()
 
     const main = document.querySelector("main") || document.body
-    
-    // Start exit animation
-    main.style.transition = "opacity 0.5s ease, filter 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
+
+    // Start exit animation — fade + blur
+    main.style.transition = "opacity 0.25s ease, filter 0.25s ease"
     main.style.opacity = "0"
-    main.style.filter = "blur(20px)"
+    main.style.filter = "blur(8px)"
 
     // Wait for the exit animation to complete
-    await new Promise((resolve) => setTimeout(resolve, 500))
+    await new Promise((resolve) => setTimeout(resolve, 250))
 
     // Perform navigation
     router.push(href.toString())
 
-    // We don't reset the opacity here because template.tsx 
-    // will handle the entrance animation for the new page.
-    // However, we reset it after a delay just in case the navigation is cancelled 
+    // Reset styles after a delay in case navigation is cancelled
     // or we are navigating to the same page.
     setTimeout(() => {
-        main.style.opacity = "1"
-        main.style.filter = "blur(0px)"
-    }, 1000)
+      main.style.transition = "none"
+      main.style.opacity = "1"
+      main.style.filter = "blur(0px)"
+    }, 600)
   }
 
   // Prefetch the route on hover to make the transition instant

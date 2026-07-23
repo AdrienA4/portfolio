@@ -5,23 +5,10 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import {
-  SiTypescript,
-  SiNodedotjs,
-  SiFramer,
-  SiMongodb,
-  SiSqlite,
-  SiElectron,
-  SiFigma,
-  SiExpress,
-  SiDocker,
-  SiGo,
-  SiRust,
-  SiPython,
-  SiNextdotjs,
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-} from "react-icons/si"
+  SiTypescript, SiNodedotjs, SiFramer, SiMongodb, SiSqlite,
+  SiElectron, SiFigma, SiExpress, SiDocker, SiGo, SiRust,
+  SiPython, SiNextdotjs, SiJavascript, SiReact, SiTailwindcss,
+} from "@/components/icons"
 import { Badge } from "@/components/ui/badge"
 import {
   HoverCard,
@@ -241,6 +228,8 @@ export const TechIcon = ({
       return <SiJavascript className={`${iconClass} text-[#F7DF1E]`} />
     case "electron":
       return <SiElectron className={`${iconClass} text-[#47848F]`} />
+    case "tauri":
+      return <Image src="/tauri.png" alt="Tauri" width={40} height={40} draggable={false} className="h-[1.2em] w-[1.2em] object-contain" />
     case "python":
       return <SiPython className={`${iconClass} text-[#3776AB]`} />
     default:

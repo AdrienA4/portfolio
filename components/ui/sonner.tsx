@@ -1,4 +1,4 @@
-  "use client"
+"use client"
 
 import * as React from "react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -49,8 +49,7 @@ const descriptionColors = {
 
 const closeButtonColors = {
   default: "hover:bg-foreground/10 text-foreground/50",
-  success:
-    "text-foreground/55 hover:bg-black/5",
+  success: "text-foreground/55 hover:bg-black/5",
   destructive: "hover:bg-foreground/10 text-foreground/50",
   warning: "hover:bg-foreground/10 text-foreground/50",
 }

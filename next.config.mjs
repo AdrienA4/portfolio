@@ -34,6 +34,30 @@ const nextConfig = {
         protocol: "https",
         hostname: "kash.rweb.site",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "qb.sartawi.dev",
+      },
+      {
+        protocol: "https",
+        hostname: "tools.ad.is-a.dev",
+      },
+      {
+        protocol: "https",
+        hostname: "www.typescriptlang.org",
+      },
+      {
+        protocol: "https",
+        hostname: "react.dev",
+      },
+      {
+        protocol: "https",
+        hostname: "go.dev",
+      },
     ],
   },
 }
