@@ -106,7 +106,9 @@ function PreviewCard({
           </div>
         )}
         {data.title && <div className="preview-card-title">{data.title}</div>}
-        {data.subtitle && <div className="preview-card-subtitle">{data.subtitle}</div>}
+        {data.subtitle && (
+          <div className="preview-card-subtitle">{data.subtitle}</div>
+        )}
       </div>
     </div>
   )
@@ -123,7 +125,11 @@ export function HoverPreview({
   children: React.ReactNode
 }) {
   const [activePreview, setActivePreview] = useState<PreviewItem | null>(null)
-  const [position, setPosition] = useState<Position>({ x: 0, y: 0, placement: "above" })
+  const [position, setPosition] = useState<Position>({
+    x: 0,
+    y: 0,
+    placement: "above",
+  })
   const [isVisible, setIsVisible] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
 
@@ -150,7 +156,8 @@ export function HoverPreview({
       let x = rect.left + rect.width / 2
       const halfWidth = CARD_WIDTH / 2
       if (x - halfWidth < 16) x = 16 + halfWidth
-      if (x + halfWidth > window.innerWidth - 16) x = window.innerWidth - 16 - halfWidth
+      if (x + halfWidth > window.innerWidth - 16)
+        x = window.innerWidth - 16 - halfWidth
 
       const spaceAbove = rect.top
       const placement: Position["placement"] =

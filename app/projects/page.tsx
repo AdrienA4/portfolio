@@ -4,9 +4,22 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { UploadCloud, Box } from "lucide-react"
 import {
-  RiReactjsFill, RiNextjsFill, RiTailwindCssFill, RiSupabaseFill,
-  SiTypescript, SiNodedotjs, SiFramer, SiMongodb, SiSqlite,
-  SiElectron, SiDiscord, SiRoblox, SiExpress, SiDocker, SiGo, SiRust,
+  RiReactjsFill,
+  RiNextjsFill,
+  RiTailwindCssFill,
+  RiSupabaseFill,
+  SiTypescript,
+  SiNodedotjs,
+  SiFramer,
+  SiMongodb,
+  SiSqlite,
+  SiElectron,
+  SiDiscord,
+  SiRoblox,
+  SiExpress,
+  SiDocker,
+  SiGo,
+  SiRust,
   IoLogoJavascript,
 } from "@/components/icons"
 
@@ -72,9 +85,15 @@ const projects: Project[] = [
   },
   {
     title: "Tools Site",
-    description:
-      "A personal tools site with various utilities and generators.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Discord OAuth2", "Roblox API", "Framer Motion"],
+    description: "A personal tools site with various utilities and generators.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Discord OAuth2",
+      "Roblox API",
+      "Framer Motion",
+    ],
     status: "Live",
     image: "https://tools.ad.is-a.dev/favicon.ico",
     href: "https://tools.ad.is-a.dev",
@@ -194,7 +213,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     >
       <div className="flex items-start gap-4">
         <div
-          className=          {`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border select-none ${project.title === "TouchGrass" ? "bg-black dark:bg-transparent" : "bg-muted"}`}
+          className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border select-none ${project.title === "TouchGrass" ? "bg-black dark:bg-transparent" : "bg-muted"}`}
         >
           {typeof project.image === "string" ? (
             <Image

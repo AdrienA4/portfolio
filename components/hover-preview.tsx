@@ -319,9 +319,7 @@ export function HoverTech({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      onMouseEnter={(e) =>
-        ctx.onEnterTech(techName, e, icon, color)
-      }
+      onMouseEnter={(e) => ctx.onEnterTech(techName, e, icon, color)}
       onMouseMove={ctx.onMove}
       onMouseLeave={ctx.onLeave}
       className="inline-flex"

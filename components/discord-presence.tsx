@@ -75,7 +75,10 @@ export default function DiscordPresence() {
           return
         }
 
-        if (data.op === 0 && (data.t === "INIT_STATE" || data.t === "PRESENCE_UPDATE")) {
+        if (
+          data.op === 0 &&
+          (data.t === "INIT_STATE" || data.t === "PRESENCE_UPDATE")
+        ) {
           setPresence({ data: data.d })
           if (!subscribed) {
             subscribed = true
@@ -195,13 +198,15 @@ export default function DiscordPresence() {
                     className="rounded-full shadow-sm"
                   />
                   {active_on_discord_mobile ? (
-                    <div className="absolute -right-4 -bottom-5 z-12 h-11 w-11">
+                    <div className="absolute -right-3 -bottom-3 z-12 h-8 w-8">
                       <Image
                         key={discord_status}
-                        src={discord_status === "dnd" ? "/dnd.png" : "/online.png"}
+                        src={
+                          discord_status === "dnd" ? "/dnd.png" : "/online.png"
+                        }
                         alt="Mobile Status"
-                        width={100}
-                        height={100}
+                        width={50}
+                        height={50}
                         draggable={false}
                         className="object-contain"
                       />
@@ -260,7 +265,9 @@ export default function DiscordPresence() {
                       {activity.assets?.large_image ? (
                         <Image
                           src={
-                            activity.assets.large_image.startsWith("mp:external")
+                            activity.assets.large_image.startsWith(
+                              "mp:external"
+                            )
                               ? activity.assets.large_image.replace(
                                   "mp:external/",
                                   "https://media.discordapp.net/external/"
@@ -275,7 +282,9 @@ export default function DiscordPresence() {
                         />
                       ) : (
                         <div className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-lg bg-foreground/10">
-                          <span className="text-[11px] text-foreground/50">?</span>
+                          <span className="text-[11px] text-foreground/50">
+                            ?
+                          </span>
                         </div>
                       )}
                       <div className="flex min-w-0 flex-col justify-center gap-0.5">

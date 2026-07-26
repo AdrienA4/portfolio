@@ -5,9 +5,20 @@ import Image from "next/image"
 import { Briefcase } from "lucide-react"
 import { useEffect } from "react"
 import {
-  RiReactjsFill, RiNextjsFill, RiTailwindCssFill, RiSupabaseFill,
-  SiTypescript, SiNodedotjs, SiFramer, SiMongodb, SiSqlite,
-  SiElectron, SiExpress, SiDocker, SiGo, SiRust,
+  RiReactjsFill,
+  RiNextjsFill,
+  RiTailwindCssFill,
+  RiSupabaseFill,
+  SiTypescript,
+  SiNodedotjs,
+  SiFramer,
+  SiMongodb,
+  SiSqlite,
+  SiElectron,
+  SiExpress,
+  SiDocker,
+  SiGo,
+  SiRust,
   IoLogoJavascript,
 } from "@/components/icons"
 import { HoverPreviewProvider, HoverTech } from "@/components/hover-preview"
