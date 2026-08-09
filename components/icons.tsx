@@ -4,16 +4,19 @@ import type { SVGProps } from "react"
 type SVGFC = (props: SVGProps<SVGSVGElement>) => React.ReactElement
 
 function icon(viewBox: string, path: string): SVGFC {
-  return (props) => (
-    <svg
-      viewBox={viewBox}
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
-      <path d={path} />
-    </svg>
-  )
+  function Icon(props: SVGProps<SVGSVGElement>) {
+    return (
+      <svg
+        viewBox={viewBox}
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+        {...props}
+      >
+        <path d={path} />
+      </svg>
+    )
+  }
+  return Icon
 }
 
 export const SiTypescript = icon(

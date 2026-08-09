@@ -7,6 +7,8 @@ import { motion, AnimatePresence, Variants } from "framer-motion"
 import Image from "next/image"
 import { SiTypescript, SiReact, SiGo } from "react-icons/si"
 import { useState, useEffect } from "react"
+import { DiscordProfileModal } from "@/components/adrien-profile-modal"
+
 const blurIn: Variants = {
   hidden: { opacity: 0, y: 50, filter: "blur(20px) saturate(0.3)" },
   visible: {
@@ -37,7 +39,7 @@ function ordinal(n: number): string {
 
 export default function Home() {
   const [phase, setPhase] = useState<"intro" | "main">("intro")
-  const [visitorInfo, setVisitorInfo] = useState<{ count: number; isNew: boolean } | null>(null)
+  const [visitorInfo, setVisitorInfo] = useState<{ visitorNumber: number; isNew: boolean } | null>(null)
 
   useEffect(() => {
     const mainT = setTimeout(() => setPhase("main"), 760)
@@ -58,7 +60,7 @@ export default function Home() {
         animate={{ opacity: 1 }}
         className="fixed bottom-3 text-sm right-6 z-32"
       >
-        {visitorInfo && `${visitorInfo.isNew ? "you're" : "you were"} the ${ordinal(visitorInfo.count)} visitor!`}
+        {visitorInfo && `${visitorInfo.isNew ? "you're" : "you were"} the ${ordinal(visitorInfo.visitorNumber)} visitor!`}
       </motion.div>
       <div className="flex flex-1 flex-col items-center justify-center">
         <AnimatePresence mode="wait">
@@ -167,7 +169,21 @@ export default function Home() {
                     }}
                   >
                     <p className="max-w-md translate-y-1 leading-relaxed text-foreground/60">
-                      Hey, I&apos;m Adrien a Full Stack Developer focused on
+                      Hey, I&apos;m
+                      <DiscordProfileModal>
+                        <span className="mr-0.5 translate-y-0.5 ml-1.5 inline-flex items-center gap-1 px-1 bg-[rgba(88,101,242,0.15)] hover:bg-[rgba(88,101,242,0.25)] dark:bg-[rgba(88,101,242,0.3)] dark:hover:bg-[rgba(88,101,242,0.4)] text-[#5865F2] dark:text-[#C9CDD9] transition-colors font-semibold cursor-pointer rounded-[3px]">
+                          <Image
+                            src="https://cdn.discordapp.com/avatars/718185533460840450/92bfad2ced084705ceec88c1b0cfa9cb.webp?size=64"
+                            alt="@adrien"
+                            width={16}
+                            height={16}
+                            className="h-[1.1em] w-[1.1em] rounded-full inline-block"
+                            draggable={false}
+                          />
+                          @adrien
+                        </span>
+                      </DiscordProfileModal>{" "}
+                      a Full Stack Developer focused on
                       <br />
                       <SiTypescript
                         aria-label="TypeScript"

@@ -63,9 +63,9 @@ const techData: Record<string, { description: string; year: string }> = {
     description: "A powerful library for Discord bots",
     year: "2015",
   },
-  Electron: {
+  Tauri: {
     description: "Build cross-platform desktop apps with web technologies",
-    year: "2013",
+    year: "2019",
   },
   Rust: {
     description: "A language empowering everyone to build reliable software",

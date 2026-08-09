@@ -34,7 +34,7 @@ export default function ContactPage() {
             height={200}
           />
         </div>
-        <p className="translate-y-4 text-center font-sans text-lg font-semibold text-foreground/80 select-none">
+        <p className="translate-y-5 justify-center items-center flex text-xl leading-tight font-black tracking-tight text-slate-900 dark:text-white">
           Adrien
         </p>
         <div className="mt-8 flex items-center justify-center gap-4">

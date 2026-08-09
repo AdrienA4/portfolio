@@ -14,7 +14,6 @@ import {
   SiFramer,
   SiMongodb,
   SiSqlite,
-  SiElectron,
   SiExpress,
   SiDocker,
   SiGo,
@@ -126,10 +125,18 @@ const techStacks: TechStack[] = [
     url: "https://discord.js.org",
   },
   {
-    name: "Electron",
-    icon: <SiElectron className="h-6 w-6" />,
+    name: "Tauri",
+    icon: (
+      <Image
+        src="/tauri.png"
+        width={24}
+        draggable={false}
+        height={24}
+        alt="tauri"
+      />
+    ),
     color: "text-blue-300",
-    url: "https://www.electronjs.org",
+    url: "https://tauri.app",
   },
 ]
 

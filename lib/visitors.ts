@@ -15,20 +15,30 @@ export function extractIp(request: Request): string {
   return "127.0.0.1"
 }
 
-export async function trackVisitor(ip: string): Promise<{ count: number; isNew: boolean }> {
+export async function trackVisitor(ip: string): Promise<{ visitorNumber: number; isNew: boolean }> {
   const hashed = hashIp(ip)
 
-  const { error } = await supabase
+  const { data: inserted, error } = await supabase
     .from("visitors")
     .insert({ ip_hash: hashed })
+    .select("id")
+    .single()
 
-  if (error) {
-    if (error.code !== "23505") throw error
+  if (error && error.code !== "23505") {
+    throw error
   }
 
-  const { count } = await supabase
-    .from("visitors")
-    .select("*", { count: "exact", head: true })
+  if (inserted) {
+    return { visitorNumber: inserted.id, isNew: true }
+  }
 
-  return { count: count ?? 0, isNew: !error }
+  const { data: existing } = await supabase
+    .from("visitors")
+    .select("id")
+    .eq("ip_hash", hashed)
+    .single()
+
+  if (!existing) throw new Error("Visitor record not found")
+
+  return { visitorNumber: existing.id, isNew: false }
 }

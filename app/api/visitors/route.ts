@@ -36,3 +36,18 @@ export async function POST(request: Request) {
     }
   )
 }
+
+export async function GET(request: Request) {
+  const ip = extractIp(request)
+  const rate = checkRateLimit(ip)
+  return NextResponse.json(
+    {
+      message: "not today lil bro"
+    },
+    {
+      headers: {
+        "X-RateLimit-Remaining": String(rate.remaining),
+      },
+    }
+  )
+}

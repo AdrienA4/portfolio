@@ -29,14 +29,8 @@ export function TransitionLink({
     main.style.opacity = "0"
     main.style.filter = "blur(8px)"
 
-    // Wait for the exit animation to complete
     await new Promise((resolve) => setTimeout(resolve, 250))
-
-    // Perform navigation
     router.push(href.toString())
-
-    // Reset styles after a delay in case navigation is cancelled
-    // or we are navigating to the same page.
     setTimeout(() => {
       main.style.transition = "none"
       main.style.opacity = "1"
@@ -44,7 +38,6 @@ export function TransitionLink({
     }, 600)
   }
 
-  // Prefetch the route on hover to make the transition instant
   const handlePrefetch = () => {
     router.prefetch(href.toString())
   }
