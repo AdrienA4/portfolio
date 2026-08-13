@@ -52,6 +52,7 @@ export default function RootLayout({
       )}
     >
       <body suppressHydrationWarning>
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="6725a08d-3fc5-432d-8fa9-2ed923ba5c63" />
         <ThemeProvider>
           <ToastProvider>
             <div className="fixed top-4 right-4 z-60">
