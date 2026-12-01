@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
-import { getNextTheme } from "@/lib/theme"
+import { getNextTheme, setThemeWithViewTransition } from "@/lib/theme"
 
 function ThemeProvider({
   children,
@@ -13,6 +13,7 @@ function ThemeProvider({
       attribute="class"
       defaultTheme="dark"
       enableSystem
+      disableTransitionOnChange
       {...props}
     >
       <ThemeHotkey />
@@ -55,7 +56,7 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(getNextTheme(theme))
+      setThemeWithViewTransition(setTheme, getNextTheme(theme))
     }
 
     window.addEventListener("keydown", onKeyDown)

@@ -1,149 +1,131 @@
-import styled from "styled-components"
-import type { CSSProperties } from "react"
+"use client"
 
-type SpinnerSize = "xs" | "sm" | "md" | "lg" | "s" | "z"
+import * as React from "react"
+import { cn } from "@/lib/utils"
 
-interface LoaderProps {
-  size?: SpinnerSize
+interface BarsSpinnerProps extends React.HTMLAttributes<HTMLDivElement> {
+  size?: number
   color?: string
 }
 
-const sizeMap: Record<SpinnerSize, number> = {
-  xs: 16,
-  s: 30,
-  z: 24,
-  sm: 36,
-  md: 54,
-  lg: 72,
-}
+export const BarsSpinner = React.forwardRef<HTMLDivElement, BarsSpinnerProps>(
+  ({ className, size = 20, color = "currentColor", ...props }, ref) => {
+    const bars = Array(12).fill(0)
 
-const Loader = ({ size = "md", color = "rgb(128, 128, 128)" }: LoaderProps) => {
-  return (
-    <StyledWrapper
-      style={
-        {
-          "--spinner-size": `${sizeMap[size]}px`,
-          "--spinner-color": color,
-        } as CSSProperties
-      }
-    >
-      <div className="loader">
-        <div className="bar1" />
-        <div className="bar2" />
-        <div className="bar3" />
-        <div className="bar4" />
-        <div className="bar5" />
-        <div className="bar6" />
-        <div className="bar7" />
-        <div className="bar8" />
-        <div className="bar9" />
-        <div className="bar10" />
-        <div className="bar11" />
-        <div className="bar12" />
+    return (
+      <div
+        ref={ref}
+        className={cn("wrapper", className)}
+        style={{
+          ["--spinner-size" as string]: `${size}px`,
+          ["--spinner-color" as string]: color,
+        }}
+        {...props}
+      >
+        <div className="spinner">
+          {bars.map((_, i) => (
+            <div className="bar" key={`spinner-bar-${i}`} />
+          ))}
+        </div>
+        <style jsx>{`
+          .wrapper {
+            height: var(--spinner-size, 20px);
+            width: var(--spinner-size, 20px);
+          }
+
+          .spinner {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            height: var(--spinner-size, 20px);
+            width: var(--spinner-size, 20px);
+          }
+
+          .bar {
+            animation: spin 1.2s linear infinite;
+            background: var(--spinner-color);
+            border-radius: 6px;
+            height: 8%;
+            left: -10%;
+            position: absolute;
+            top: -3.9%;
+            width: 24%;
+          }
+
+          .bar:nth-child(1) {
+            animation-delay: -1.2s;
+            transform: rotate(0.0001deg) translate(146%);
+          }
+
+          .bar:nth-child(2) {
+            animation-delay: -1.1s;
+            transform: rotate(30deg) translate(146%);
+          }
+
+          .bar:nth-child(3) {
+            animation-delay: -1s;
+            transform: rotate(60deg) translate(146%);
+          }
+
+          .bar:nth-child(4) {
+            animation-delay: -0.9s;
+            transform: rotate(90deg) translate(146%);
+          }
+
+          .bar:nth-child(5) {
+            animation-delay: -0.8s;
+            transform: rotate(120deg) translate(146%);
+          }
+
+          .bar:nth-child(6) {
+            animation-delay: -0.7s;
+            transform: rotate(150deg) translate(146%);
+          }
+
+          .bar:nth-child(7) {
+            animation-delay: -0.6s;
+            transform: rotate(180deg) translate(146%);
+          }
+
+          .bar:nth-child(8) {
+            animation-delay: -0.5s;
+            transform: rotate(210deg) translate(146%);
+          }
+
+          .bar:nth-child(9) {
+            animation-delay: -0.4s;
+            transform: rotate(240deg) translate(146%);
+          }
+
+          .bar:nth-child(10) {
+            animation-delay: -0.3s;
+            transform: rotate(270deg) translate(146%);
+          }
+
+          .bar:nth-child(11) {
+            animation-delay: -0.2s;
+            transform: rotate(300deg) translate(146%);
+          }
+
+          .bar:nth-child(12) {
+            animation-delay: -0.1s;
+            transform: rotate(330deg) translate(146%);
+          }
+
+          @keyframes spin {
+            0% {
+              opacity: 1;
+            }
+            100% {
+              opacity: 0.15;
+            }
+          }
+        `}</style>
       </div>
-    </StyledWrapper>
-  )
-}
-
-const StyledWrapper = styled.div`
-  --spinner-size: 54px;
-  --spinner-color: rgb(128, 128, 128);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-  vertical-align: middle;
-
-  .loader {
-    position: relative;
-    display: block;
-    width: var(--spinner-size);
-    height: var(--spinner-size);
-    border-radius: 10px;
+    )
   }
+)
 
-  .loader div {
-    width: 8%;
-    height: 24%;
-    background: var(--spinner-color);
-    position: absolute;
-    left: 46%;
-    top: 38%;
-    opacity: 0;
-    border-radius: 50px;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
-    animation: fade458 1s linear infinite;
-  }
+BarsSpinner.displayName = "SpellUI.BarsSpinner"
 
-  @keyframes fade458 {
-    from {
-      opacity: 1;
-    }
-
-    to {
-      opacity: 0.25;
-    }
-  }
-
-  .loader .bar1 {
-    transform: rotate(0deg) translate(0, -130%);
-    animation-delay: 0s;
-  }
-
-  .loader .bar2 {
-    transform: rotate(30deg) translate(0, -130%);
-    animation-delay: -1.1s;
-  }
-
-  .loader .bar3 {
-    transform: rotate(60deg) translate(0, -130%);
-    animation-delay: -1s;
-  }
-
-  .loader .bar4 {
-    transform: rotate(90deg) translate(0, -130%);
-    animation-delay: -0.9s;
-  }
-
-  .loader .bar5 {
-    transform: rotate(120deg) translate(0, -130%);
-    animation-delay: -0.8s;
-  }
-
-  .loader .bar6 {
-    transform: rotate(150deg) translate(0, -130%);
-    animation-delay: -0.7s;
-  }
-
-  .loader .bar7 {
-    transform: rotate(180deg) translate(0, -130%);
-    animation-delay: -0.6s;
-  }
-
-  .loader .bar8 {
-    transform: rotate(210deg) translate(0, -130%);
-    animation-delay: -0.5s;
-  }
-
-  .loader .bar9 {
-    transform: rotate(240deg) translate(0, -130%);
-    animation-delay: -0.4s;
-  }
-
-  .loader .bar10 {
-    transform: rotate(270deg) translate(0, -130%);
-    animation-delay: -0.3s;
-  }
-
-  .loader .bar11 {
-    transform: rotate(300deg) translate(0, -130%);
-    animation-delay: -0.2s;
-  }
-
-  .loader .bar12 {
-    transform: rotate(330deg) translate(0, -130%);
-    animation-delay: -0.1s;
-  }
-`
-
-export default Loader
+export type { BarsSpinnerProps }

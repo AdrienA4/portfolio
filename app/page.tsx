@@ -1,243 +1,256 @@
 "use client"
 
-import Card from "@/components/card"
-import DiscordPresence from "@/components/discord-presence"
-import { HoverPreview, HoverLink } from "@/components/hover-link"
-import { motion, AnimatePresence, Variants } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
+import { ActivityCard } from "@/components/activity-card"
+import { getActivity, getAvatar, getDecoration, getStatus } from "@/lib/lanyard"
+import { cn } from "@/lib/utils"
 import Image from "next/image"
-import { SiTypescript, SiReact, SiGo } from "react-icons/si"
-import { useState, useEffect } from "react"
-import { DiscordProfileModal } from "@/components/adrien-profile-modal"
+import { Badges } from "@/components/badges"
+import { ProfileSkeleton } from "@/components/profile-skeleton"
+import { Section } from "@/components/section"
+import { CopyButton } from "@/components/ui/copy-button"
+import { StatusDot } from "@/components/ui/status-dot"
+import { ProfileLogo } from "@/components/profile-logo"
+import { useLanyard } from "@/hooks/use-lanyard"
+import { Bio } from "@/components/bio"
+import { devices, projects, socials } from "@/lib/profile"
+import { ThemedImage } from "@/components/themed-image"
+import { BatteryTooltip } from "@/components/battery-tooltip"
+import { ProjectShowcase } from "@/components/projects-hover"
+import { useEffect, useState } from "react"
+const USER_ID = "705914720716062751"
 
-const blurIn: Variants = {
-  hidden: { opacity: 0, y: 50, filter: "blur(20px) saturate(0.3)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px) saturate(1)",
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-  },
-}
-
-const introContainerVars: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
-  exit: {
-    opacity: 0,
-    y: -30,
-    scale: 1.04,
-    filter: "blur(22px) saturate(0)",
-    transition: { duration: 0.55, ease: [0.4, 0, 0.8, 0] },
-  },
-}
-
-function ordinal(n: number): string {
-  const s = ["th", "st", "nd", "rd"]
-  const v = n % 100
-  return n + (s[(v - 20) % 10] || s[v] || s[0])
-}
-
-export default function Home() {
-  const [phase, setPhase] = useState<"intro" | "main">("intro")
-  const [visitorInfo, setVisitorInfo] = useState<{ visitorNumber: number; isNew: boolean } | null>(null)
+export default function Page() {
+  const data = useLanyard(USER_ID)
+  const user = data?.discord_user ?? null
+  const status = data ? getStatus(data) : null
+  const decoration = user ? getDecoration(user) : null
+  const activity = data ? getActivity(data) : null
+  const [showActivity, setShowActivity] = useState(false)
 
   useEffect(() => {
-    const mainT = setTimeout(() => setPhase("main"), 760)
-    return () => clearTimeout(mainT)
-  }, [])
+    if (!user || !status || !activity) {
+      setShowActivity(false)
+      return
+    }
 
-  useEffect(() => {
-    fetch("/api/visitors", { method: "POST" })
-      .then((res) => res.json())
-      .then((data) => setVisitorInfo(data))
-      .catch(() => setVisitorInfo(null))
-  }, [])
+    const timeout = setTimeout(() => {
+      setShowActivity(true)
+    }, 750)
 
+    return () => clearTimeout(timeout)
+  }, [user, status, activity])
   return (
-    <div className="flex min-h-screen w-full flex-col items-center bg-background p-5 lg:p-8">
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="fixed bottom-3 text-sm right-6 z-32"
-      >
-        {visitorInfo && `${visitorInfo.isNew ? "you're" : "you were"} the ${ordinal(visitorInfo.visitorNumber)} visitor!`}
-      </motion.div>
-      <div className="flex flex-1 flex-col items-center justify-center">
-        <AnimatePresence mode="wait">
-          {phase === "intro" && (
-            <motion.div
-              key="intro"
-              variants={introContainerVars}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="flex flex-col items-center gap-4 md:flex-row md:gap-6"
-            >
-              <motion.div variants={blurIn}>
+    <motion.div
+      className="flex min-h-svh items-center justify-center bg-background px-4 py-16 text-foreground"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.7 }}
+    >
+      <AnimatePresence mode="wait">
+        {user && status ? (
+          <motion.div
+            key="profile"
+            className="flex w-full max-w-lg flex-col gap-5"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+          >
+            <div className="flex items-center gap-4">
+              <div className="relative size-14 shrink-0">
                 <Image
-                  src="/pfp.webp"
-                  alt="Adrien"
-                  width={200}
-                  height={200}
+                  src={getAvatar(user)}
+                  alt={user.username}
+                  width={56}
+                  height={56}
+                  unoptimized
                   draggable={false}
-                  className="h-28 w-28 rounded-full border-2 border-border shadow-lg shadow-black/10 duration-300 select-none hover:scale-105 md:h-50 md:w-50"
+                  className="size-14 rounded-full object-cover select-none"
                 />
-              </motion.div>
+                {decoration && (
+                  <Image
+                    src={decoration}
+                    alt=""
+                    width={68}
+                    height={68}
+                    unoptimized
+                    draggable={false}
+                    className="pointer-events-none absolute top-1/2 left-1/2 size-[121%] max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
+                  />
+                )}
+                <StatusDot status={status} />
+              </div>
 
-              <motion.div variants={blurIn}>
-                <h1 className="flex items-center gap-3 font-sans text-2xl font-extrabold text-foreground md:text-4xl">
-                  Hey, I&apos;m Adrien
-                  <motion.span
-                    initial={{ rotate: 0 }}
-                    animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 1.5,
-                      repeatDelay: 1,
-                      ease: "easeInOut",
-                    }}
-                    className="inline-block origin-bottom-right select-none"
-                  >
-                    👋
-                  </motion.span>
-                </h1>
-              </motion.div>
-            </motion.div>
-          )}
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-center gap-2">
+                  <h1 className="font-serif text-xl leading-none font-medium tracking-tight text-foreground">
+                    {user.global_name ?? user.username}
+                  </h1>
+                  <CopyButton value={user.username} />
+                </div>
 
-          {phase === "main" && (
-            <motion.div
-              key="main"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.15,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="flex w-full max-w-6xl flex-col gap-6 md:flex-row"
-            >
-              <div className="flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm text-muted-foreground">
+                    {user.username}
+                  </span>
+                  <Badges user={user} />
+                </div>
+              </div>
+            </div>
+            <Bio />
+            <AnimatePresence initial={false}>
+              {showActivity && activity && (
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: 30,
-                    filter: "blur(16px) saturate(0.4)",
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px) saturate(1)",
-                  }}
+                  key="activity"
+                  className="mx-auto w-full max-w-[300px] min-w-0 items-center justify-center overflow-hidden"
+                  initial={{ height: 0, opacity: 0, y: 12, marginTop: -20 }}
+                  animate={{ height: "auto", opacity: 1, y: 0, marginTop: 0 }}
+                  exit={{ height: 0, opacity: 0, y: 12, marginTop: -20 }}
                   transition={{
-                    duration: 0.65,
-                    ease: [0.16, 1, 0.3, 1],
-                    delay: 0.15,
+                    height: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { duration: 0.35 },
+                    y: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                    marginTop: { duration: 0.4 },
                   }}
                 >
-                  <h1 className="flex -translate-y-1 items-center gap-3 font-sans text-lg font-extrabold text-foreground md:text-4xl">
-                    Sup, I&apos;m Adrien
-                    <motion.span
-                      initial={{ rotate: 0 }}
-                      animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
-                      transition={{
-                        repeat: Infinity,
-                        duration: 1.5,
-                        repeatDelay: 1,
-                        ease: "easeInOut",
-                      }}
-                      className="inline-block origin-bottom-right -translate-y-1 select-none"
-                    >
-                      👋
-                    </motion.span>
-                  </h1>
-                  <p className="text-foreground/60">Full Stack Developer</p>
-                  <HoverPreview
-                    items={{
-                      typescript: {
-                        fallbackColor: "#3178C6",
-                        image: "/typescriptlang.org.png",
-                      },
-                      react: {
-                        fallbackColor: "#61DAFB",
-                        image: "/react.dev.png",
-                      },
-                      go: {
-                        fallbackColor: "#00ADD8",
-                        image: "/go.dev.png",
-                      },
-                    }}
-                  >
-                    <p className="max-w-md translate-y-1 leading-relaxed text-foreground/60">
-                      Hey, I&apos;m
-                      <DiscordProfileModal>
-                        <span className="mr-0.5 translate-y-0.5 ml-1.5 inline-flex items-center gap-1 px-1 bg-[rgba(88,101,242,0.15)] hover:bg-[rgba(88,101,242,0.25)] dark:bg-[rgba(88,101,242,0.3)] dark:hover:bg-[rgba(88,101,242,0.4)] text-[#5865F2] dark:text-[#C9CDD9] transition-colors font-semibold cursor-pointer rounded-[3px]">
-                          <Image
-                            src="https://cdn.discordapp.com/avatars/718185533460840450/92bfad2ced084705ceec88c1b0cfa9cb.webp?size=64"
-                            alt="@adrien"
-                            width={16}
-                            height={16}
-                            className="h-[1.1em] w-[1.1em] rounded-full inline-block"
-                            draggable={false}
-                          />
-                          @adrien
-                        </span>
-                      </DiscordProfileModal>{" "}
-                      a Full Stack Developer focused on
-                      <br />
-                      <SiTypescript
-                        aria-label="TypeScript"
-                        className="mr-1 inline-block h-[1.25em] w-[1.25em] -translate-y-0.5 text-[#3178C6]"
-                      />
-                      <HoverLink
-                        onClick={() =>
-                          window.open(
-                            "https://www.typescriptlang.org/",
-                            "_blank"
-                          )
-                        }
-                        previewKey="typescript"
-                      >
-                        TypeScript
-                      </HoverLink>
-                      ,{" "}
-                      <SiReact
-                        aria-label="React"
-                        className="mx-1 mr-1 inline-block h-[1.25em] w-[1.25em] -translate-y-0.5 text-[#61DAFB]"
-                      />
-                      <HoverLink
-                        onClick={() =>
-                          window.open("https://react.dev/", "_blank")
-                        }
-                        previewKey="react"
-                      >
-                        React
-                      </HoverLink>{" "}
-                      and{" "}
-                      <SiGo
-                        aria-label="Golang"
-                        className="mx-0.5 mr-1 inline-block h-[1.5em] w-[1.5em] -translate-x-0.5 -translate-y-0.5 text-[#00ADD8]"
-                      />
-                      <HoverLink
-                        onClick={() => window.open("https://go.dev/", "_blank")}
-                        previewKey="go"
-                      >
-                        Golang
-                      </HoverLink>
-                      , building modern backend and frontend systems.
-                    </p>
-                  </HoverPreview>
+                  <ActivityCard activity={activity} />
                 </motion.div>
+              )}
+            </AnimatePresence>
+            <Section title="my stuff">
+              <ul className="flex flex-col gap-2">
+                {devices.map((device) => (
+                  <li
+                    key={device.name}
+                    className="flex items-center justify-between gap-4 text-sm"
+                  >
+                    <span className="flex items-center gap-2 text-foreground/80">
+                      {device.logo && (
+                        <ProfileLogo
+                          logo={device.logo}
+                          fallback={device.name}
+                        />
+                      )}
+                      {device.battery ? (
+                        <BatteryTooltip battery={device.battery}>
+                          {device.name}
+                        </BatteryTooltip>
+                      ) : (
+                        device.name
+                      )}
+                    </span>
+
+                    <span className="flex items-center gap-1.5 text-muted-foreground">
+                      {device.icon && (
+                        <ThemedImage
+                          src={device.icon.src}
+                          size={device.icon.size ?? 14}
+                          className={cn(
+                            "object-contain",
+                            device.icon.className
+                          )}
+                        />
+                      )}
+                      {device.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+
+            <Section title="projects">
+              <ProjectShowcase projects={projects}>
+                <ul className="flex flex-col gap-3">
+                  {projects.map((project, index) => (
+                    <li
+                      key={project.name}
+                      data-project-index={index}
+                      className="relative"
+                    >
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-3 text-sm"
+                      >
+                        {project.logo && (
+                          <ProfileLogo
+                            logo={project.logo}
+                            fallback={project.name}
+                          />
+                        )}
+                        <span className="flex flex-col gap-0.5">
+                          <span className="font-medium text-foreground/90 group-hover:underline">
+                            {project.name}
+                          </span>
+                          <span className="text-muted-foreground">
+                            {project.description.map((part, index) =>
+                              typeof part === "string" ? (
+                                <span key={index}>{part}</span>
+                              ) : (
+                                <span key={index} className="whitespace-nowrap">
+                                  {typeof part.icon === "string" ? (
+                                    <Image
+                                      src={part.icon}
+                                      alt=""
+                                      aria-hidden
+                                      width={14}
+                                      height={14}
+                                      unoptimized
+                                      className="mr-1 inline-block size-3.5 object-contain align-[-0.15em]"
+                                    />
+                                  ) : (
+                                    <part.icon
+                                      aria-hidden
+                                      className="mr-1 inline-block size-3.5 align-[-0.15em] text-foreground"
+                                    />
+                                  )}
+                                  {part.name}
+                                </span>
+                              )
+                            )}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </ProjectShowcase>
+            </Section>
+
+            <footer className="flex items-center justify-between border-t border-border pt-5">
+              <span className="font-mono text-xs text-muted-foreground">
+                @{user.username}
+              </span>
+
+              <div className="flex items-center gap-3">
+                {socials.map(({ name, href, icon: Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
               </div>
-              <div className="shrink-0 self-center">
-                <Card className="w-full md:w-[320px]">
-                  <DiscordPresence />
-                </Card>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
+            </footer>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="skeleton"
+            className="flex w-full justify-center"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ProfileSkeleton />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   )
 }

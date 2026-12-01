@@ -1,16 +1,16 @@
 import { ToggleTheme } from "@/components/ui/toggle-theme"
-import { cn } from "@/lib/utils"
 
 export default function ThemeToggle() {
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center">
+    <div className="relative flex min-h-svh w-full items-center justify-center">
       <div
         aria-hidden="true"
-        className={cn(
-          "absolute inset-0 -z-10 size-full",
-          "bg-[radial-gradient(color-mix(in_oklab,--theme(--color-foreground/.1)30%,transparent)_2px,transparent_2px)]",
-          "bg-size-[12px_12px]"
-        )}
+        className="absolute inset-0 -z-10 size-full"
+        style={{
+          backgroundImage:
+            "radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px)",
+          backgroundSize: "12px 12px",
+        }}
       />
       <ToggleTheme />
     </div>

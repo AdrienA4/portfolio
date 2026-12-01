@@ -2,12 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: var(--font-inter);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,6 +46,16 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-discord-floating: var(--discord-floating);
+  --color-discord-floating-border: var(--discord-floating-border);
+  --color-discord-badge: var(--discord-badge);
+  --color-discord-badge-hover: var(--discord-badge-hover);
+  --color-discord-badge-border: var(--discord-badge-border);
+  --color-discord-text: var(--discord-text);
+  --color-discord-muted: var(--discord-muted);
+  --color-discord-success: var(--discord-success);
+  --color-discord-success-foreground: var(--discord-success-foreground);
+  --color-discord-positive: var(--discord-positive);
 }
 
 :root {
@@ -68,12 +78,22 @@
   --input: oklch(0.9 0 0);
   --ring: oklch(0.7 0 0);
   --radius: 0.625rem;
+  --discord-floating: #ffffff;
+  --discord-floating-border: #e1e2e4;
+  --discord-badge: #f2f3f5;
+  --discord-badge-hover: #e3e5e8;
+  --discord-badge-border: #e1e2e4;
+  --discord-text: #060607;
+  --discord-muted: #4e5058;
+  --discord-success: #248046;
+  --discord-success-foreground: #ffffff;
+  --discord-positive: #5eb679;
 }
 
 .dark {
   --background: rgba(16, 18, 18, 1);
   --foreground: #ffffff;
-  --card: #181818;
+  --card: #191919;
   --card-foreground: #ffffff;
   --popover: #1c1c1c;
   --popover-foreground: #ffffff;
@@ -88,6 +108,29 @@
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.08);
   --ring: rgba(255, 255, 255, 0.1);
+  --discord-floating: #242429;
+  --discord-floating-border: #2b2d31;
+  --discord-badge: #2b2d31;
+  --discord-badge-hover: #35373c;
+  --discord-badge-border: #3f4147;
+  --discord-text: #f2f3f5;
+  --discord-muted: #b5bac1;
+  --discord-success: #248046;
+  --discord-success-foreground: #ffffff;
+  --discord-positive: #5eb679;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 @layer base {
@@ -95,74 +138,29 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
   body {
     @apply bg-background text-foreground;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-  }
-  html {
-    @apply font-sans;
+    min-height: 100svh;
   }
 }
-html {
-  scroll-behavior: smooth;
-  -webkit-scrollbar-width: none;
+
+.no-scrollbar {
+  -ms-overflow-style: none;
   scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
+  -webkit-overflow-scrolling: touch;
 }
 
-[style*="will-change"] {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-p, h2, h3, h4, h5, h6, li, label, td, th, blockquote, figcaption {
-  user-select: text !important;
-  -webkit-user-select: text !important;
-}
-
-.flip-countdown-container {
-  display: inline-flex;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.flip-unit {
-  position: relative;
-  display: inline-flex;
-  width: 1.2em;
-  height: 1.5em;
-  perspective: 300px;
-  background: var(--flip-card-bg, #1c1c1c);
-  color: var(--flip-card-text, #fff);
-  border-radius: 6px;
-  font-size: 2.25rem;
-  font-weight: 700;
-}
-
-.flip-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--flip-card-bg, #1c1c1c);
-  color: var(--flip-card-text, #fff);
-  border-radius: 6px;
-  overflow: hidden;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -170,9 +168,9 @@ p, h2, h3, h4, h5, h6, li, label, td, th, blockquote, figcaption {
   background: #e6e5e5;
 }
 
-::-moz-selection {
-  color: #222222;
-  background: #e6e5e5;
+::selection {
+  background: rgba(255, 218, 121, 0.5);
+  color: #0d0c22;
 }
 
 .dark ::selection {

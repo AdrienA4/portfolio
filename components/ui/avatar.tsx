@@ -1,39 +1,96 @@
 "use client"
 
+import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import * as React from "react"
-import { Avatar as AvatarPrimitive } from "radix-ui"
 
-import { cn } from "@/lib/utils"
+type AvatarSize = "pfp" | "logo" | "sm" | "md" | "lg"
+type AvatarColor = "default" | "accent" | "success" | "warning" | "danger"
+type AvatarVariant = "default" | "soft"
 
-function Avatar({
+type AvatarContextValue = {
+  color: AvatarColor
+  size: AvatarSize
+  variant: AvatarVariant
+}
+
+const AvatarContext = React.createContext<AvatarContextValue>({
+  color: "default",
+  size: "md",
+  variant: "default",
+})
+
+const colorClassMap: Record<AvatarColor, string> = {
+  default: "text-zinc-600 dark:text-zinc-300",
+  accent: "text-violet-700 dark:text-violet-300",
+  success: "text-emerald-700 dark:text-emerald-300",
+  warning: "text-amber-700 dark:text-amber-300",
+  danger: "text-rose-700 dark:text-rose-300",
+}
+
+const softColorClassMap: Record<AvatarColor, string> = {
+  default: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
+  accent:
+    "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-200",
+  success:
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-200",
+  warning: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-200",
+  danger: "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-200",
+}
+
+function cn(...classes: Array<string | false | null | undefined>) {
+  return classes.filter(Boolean).join(" ")
+}
+
+interface AvatarRootProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>,
+  "color"
+> {
+  color?: AvatarColor
+  size?: AvatarSize
+  variant?: AvatarVariant
+}
+
+function AvatarRoot({
+  children,
   className,
-  size = "default",
+  color = "default",
+  size = "md",
+  variant = "default",
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root> & {
-  size?: "default" | "sm" | "lg"
-}) {
+}: AvatarRootProps) {
   return (
-    <AvatarPrimitive.Root
-      data-slot="avatar"
-      data-size={size}
-      className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
-        className
-      )}
-      {...props}
-    />
+    <AvatarContext.Provider value={{ color, size, variant }}>
+      <AvatarPrimitive.Root
+        className={cn(
+          "relative flex shrink-0 items-center justify-center overflow-hidden bg-zinc-100 dark:bg-zinc-800",
+          size === "pfp" && "size-2 rounded-full",
+          size === "logo" && "size-6 rounded-md",
+          size === "sm" && "size-8 rounded-2xl",
+          size === "md" && "size-10 rounded-3xl",
+          size === "lg" && "size-12 rounded-3xl",
+          variant === "soft" && "bg-transparent dark:bg-transparent",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </AvatarPrimitive.Root>
+    </AvatarContext.Provider>
   )
 }
 
-function AvatarImage({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+interface AvatarImageProps extends React.ComponentPropsWithoutRef<
+  typeof AvatarPrimitive.Image
+> {
+  fit?: "cover" | "contain"
+}
+
+function AvatarImage({ className, fit = "cover", ...props }: AvatarImageProps) {
   return (
     <AvatarPrimitive.Image
-      data-slot="avatar-image"
       className={cn(
-        "aspect-square size-full rounded-full object-cover",
+        "absolute inset-0 aspect-square size-full opacity-100 transition-opacity duration-200 motion-reduce:transition-none",
+        fit === "cover" ? "object-cover" : "object-contain",
         className
       )}
       {...props}
@@ -41,72 +98,37 @@ function AvatarImage({
   )
 }
 
-function AvatarFallback({
-  className,
-  ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+interface AvatarFallbackProps extends Omit<
+  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>,
+  "color"
+> {
+  color?: AvatarColor
+}
+
+function AvatarFallback({ className, color, ...props }: AvatarFallbackProps) {
+  const context = React.useContext(AvatarContext)
+  const resolvedColor = color ?? context.color
+
   return (
     <AvatarPrimitive.Fallback
+      className={cn(
+        "flex size-full items-center justify-center bg-zinc-100 text-sm font-medium dark:bg-zinc-800",
+        context.size === "lg" && "text-base",
+        context.variant === "soft"
+          ? softColorClassMap[resolvedColor]
+          : colorClassMap[resolvedColor],
+        className
+      )}
       data-slot="avatar-fallback"
-      className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
-        className
-      )}
       {...props}
     />
   )
 }
 
-function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="avatar-badge"
-      className={cn(
-        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
-        "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
-        "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
-        "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
-        className
-      )}
-      {...props}
-    />
-  )
-}
+const Avatar = Object.assign(AvatarRoot, {
+  Image: AvatarImage,
+  Fallback: AvatarFallback,
+})
 
-function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="avatar-group"
-      className={cn(
-        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function AvatarGroupCount({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="avatar-group-count"
-      className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-export {
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarBadge,
-}
+export { Avatar, AvatarRoot, AvatarImage, AvatarFallback }
+export type { AvatarRootProps, AvatarImageProps, AvatarFallbackProps }

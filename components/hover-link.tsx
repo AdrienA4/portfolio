@@ -3,7 +3,6 @@
 import type React from "react"
 import {
   useState,
-  useCallback,
   useRef,
   useEffect,
   useSyncExternalStore,
@@ -70,11 +69,13 @@ function PreviewCard({
   data,
   position,
   isVisible,
+  compact,
   cardRef,
 }: {
   data: PreviewItem | null
   position: Position
   isVisible: boolean
+  compact?: boolean
   cardRef: React.RefObject<HTMLDivElement | null>
 }) {
   if (!data) return null
@@ -82,7 +83,7 @@ function PreviewCard({
   return (
     <div
       ref={cardRef}
-      className={`preview-card ${position.placement} ${isVisible ? "visible" : ""}`}
+      className={`preview-card ${position.placement} ${isVisible ? "visible" : ""} ${compact ? "compact" : ""}`}
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
@@ -114,16 +115,19 @@ function PreviewCard({
   )
 }
 
-const CARD_WIDTH = 300
+const CARD_WIDTH_DEFAULT = 300
 const GAP = 12
 
 export function HoverPreview({
   items,
   children,
+  compact,
 }: {
   items: Record<string, PreviewItem>
   children: React.ReactNode
+  compact?: boolean
 }) {
+  const CARD_WIDTH = compact ? 220 : CARD_WIDTH_DEFAULT
   const [activePreview, setActivePreview] = useState<PreviewItem | null>(null)
   const [position, setPosition] = useState<Position>({
     x: 0,
@@ -148,33 +152,28 @@ export function HoverPreview({
     })
   }, [items])
 
-  const handleHoverStart = useCallback(
-    (key: string, e: React.MouseEvent) => {
-      const rect = e.currentTarget.getBoundingClientRect()
-      const estimatedCardHeight = 220
+  function handleHoverStart(key: string, e: React.MouseEvent) {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const estimatedCardHeight = compact ? 180 : 220
 
-      let x = rect.left + rect.width / 2
-      const halfWidth = CARD_WIDTH / 2
-      if (x - halfWidth < 16) x = 16 + halfWidth
-      if (x + halfWidth > window.innerWidth - 16)
-        x = window.innerWidth - 16 - halfWidth
+    let x = rect.left + rect.width / 2
+    const halfWidth = CARD_WIDTH / 2
+    if (x - halfWidth < 16) x = 16 + halfWidth
+    if (x + halfWidth > window.innerWidth - 16)
+      x = window.innerWidth - 16 - halfWidth
 
-      const spaceAbove = rect.top
-      const placement: Position["placement"] =
-        spaceAbove < estimatedCardHeight + GAP ? "below" : "above"
+    const placement: Position["placement"] =
+      rect.top < estimatedCardHeight + GAP ? "below" : "above"
+    const y = placement === "above" ? rect.top - GAP : rect.bottom + GAP
 
-      const y = placement === "above" ? rect.top - GAP : rect.bottom + GAP
+    setActivePreview(items[key])
+    setPosition({ x, y, placement })
+    setIsVisible(true)
+  }
 
-      setActivePreview(items[key])
-      setPosition({ x, y, placement })
-      setIsVisible(true)
-    },
-    [items]
-  )
-
-  const handleHoverEnd = useCallback(() => {
+  function handleHoverEnd() {
     setIsVisible(false)
-  }, [])
+  }
 
   return (
     <HoverContext.Provider
@@ -193,6 +192,7 @@ export function HoverPreview({
             data={activePreview}
             position={position}
             isVisible={isVisible}
+            compact={compact}
             cardRef={cardRef}
           />,
           document.body
@@ -298,5 +298,19 @@ const styles = `
     padding: 0 8px 8px;
     font-size: 0.75rem;
     color: var(--muted-foreground, #666);
+  }
+
+  .preview-card.compact .preview-card-inner {
+    padding: 6px;
+  }
+
+  .preview-card.compact .preview-card-image {
+    width: 200px;
+  }
+
+  .preview-card.compact .preview-card-fallback {
+    width: 200px;
+    height: 120px;
+    font-size: 2rem;
   }
 `

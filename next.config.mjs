@@ -4,10 +4,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "tchscreenapp.is-a.software",
-      },
-      {
-        protocol: "https",
         hostname: "cdn.discordapp.com",
       },
       {
@@ -16,47 +12,11 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "klipy.com",
+        hostname: "opengraph.githubassets.com",
       },
       {
         protocol: "https",
-        hostname: "qrgp.ids.onl",
-      },
-      {
-        protocol: "https",
-        hostname: "tchscreenapp.is-a.software",
-      },
-      {
-        protocol: "https",
-        hostname: "weather.sartawi.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "kash.rweb.site",
-      },
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "qb.sartawi.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "tools.ad.is-a.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "www.typescriptlang.org",
-      },
-      {
-        protocol: "https",
-        hostname: "react.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "go.dev",
+        hostname: "flagcdn.com",
       },
     ],
   },
