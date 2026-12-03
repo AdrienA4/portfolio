@@ -30,7 +30,7 @@ const windowsIcons = [
   Battery10Regular,
 ]
 
-const BODY_WIDTH = 27
+const BODY_WIDTH = 31
 const BODY_HEIGHT = 14
 const BODY_RADIUS = 4.8
 
@@ -61,7 +61,7 @@ function IosBattery({
 
   return (
     <span className={cn("inline-flex shrink-0 items-center gap-1", className)}>
-      <svg aria-hidden viewBox="0 0 32 16" className="h-4 w-8">
+      <svg aria-hidden viewBox="0 0 36 16" className="h-4 w-9">
         <defs>
           <clipPath id={clipId}>
             <rect width={BODY_WIDTH} height={BODY_HEIGHT} rx={BODY_RADIUS} />
@@ -76,14 +76,10 @@ function IosBattery({
               className={charging ? "text-discord-muted" : undefined}
               fillOpacity={charging ? undefined : "0.4"}
             />
-            <rect
-              width={fillWidth}
-              height={BODY_HEIGHT}
-              fill="currentColor"
-            />
+            <rect width={fillWidth} height={BODY_HEIGHT} fill="currentColor" />
           </g>
           <text
-            x={BODY_WIDTH / 2}
+            x={charging ? 15 : BODY_WIDTH / 2}
             y={BODY_HEIGHT / 2}
             textAnchor="middle"
             dominantBaseline="central"
@@ -96,12 +92,12 @@ function IosBattery({
           </text>
           {charging && (
             <path
-              d="M24 1 L20.5 7 H22.7 L21.5 12.5 L25.5 5.7 H23.3 Z"
-              fill="white"
+              d="M27 1 L23.5 7 H25.7 L24.5 12.5 L28.5 5.7 H26.3 Z"
+              className="fill-white dark:fill-black"
             />
           )}
           <path
-            d="M28.4 4.6 V9.4 C29.5 9.1 30 8.3 30 7 C30 5.7 29.5 4.9 28.4 4.6 Z"
+            d="M32.4 4.6 V9.4 C33.5 9.1 34 8.3 34 7 C34 5.7 33.5 4.9 32.4 4.6 Z"
             fill="currentColor"
             className={charging ? "text-discord-muted" : undefined}
             fillOpacity="0.5"

@@ -143,7 +143,7 @@ export function BatteryTooltip({
         sideOffset={8}
         onPointerEnter={show}
         onPointerLeave={hide}
-        className="flex items-center gap-2 px-3 py-1.5 text-[13px]"
+        className="flex items-center gap-2 px-4 py-1.5 text-[13px]"
       >
         <BatteryTooltipContent config={config} open={open} />
       </TooltipContent>
