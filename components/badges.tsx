@@ -41,7 +41,7 @@ export function Badges({ user }: { user: DiscordUser }) {
                   side="top"
                   align="center"
                   avoidCollisions={false}
-                  sideOffset={4}
+                  sideOffset={-2}
                   className="flex w-52 flex-col items-center gap-0.5 px-4 py-3"
                 >
                   {tooltip.image && (

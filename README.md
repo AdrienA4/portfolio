@@ -27,6 +27,10 @@ a private, randomly generated bearer token in `.env.local` and in your Vercel
 project's Environment Variables. Keep the token secret; send it in the
 `Authorization: Bearer <BATTERY_TOKEN>` header when posting battery data.
 
+The clan-tag dropdown loads guild details server-side. Set `DISCORD_USER_TOKEN`
+in `.env.local` and in Vercel Project Settings → Environment Variables. Keep it
+server-only and never expose or commit its value.
+
 ## Scripts
 
 ```bash

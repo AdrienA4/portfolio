@@ -30,11 +30,13 @@ const geist = Geist({
 export const metadata: Metadata = {
   title: "t",
   description: "Portfolio",
-  metadataBase: new URL("https://ad.is-a.dev"),
+  metadataBase: new URL("https://tt.is-a.dev"),
   openGraph: {
-    title: "adrien",
-    description: "Portfolio",
+    siteName: "t",
+    title: "t",
+    description: "wassup",
     type: "website",
+    url: "/",
   },
 }
 
@@ -43,6 +45,40 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#101212" },
   ],
+}
+
+// https://docs.discord.com/developers/link-previews/component-embeds
+const discordEmbed = {
+  component: {
+    type: 17,
+    accent_color: 0x5865f2,
+    components: [
+      {
+        type: 9,
+        components: [
+          {
+            type: 10,
+            content: "# [t](https://tt.is-a.dev)\nwassup",
+          },
+        ],
+        accessory: {
+          type: 2,
+          style: 5,
+          url: "https://tt.is-a.dev",
+          label: "Open",
+        },
+      },
+      {
+        type: 12,
+        items: [
+          {
+            media: { url: "https://tt.is-a.dev/pfp.png" },
+            description: "t's profile picture",
+          },
+        ],
+      },
+    ],
+  },
 }
 
 export default function RootLayout({
@@ -61,6 +97,13 @@ export default function RootLayout({
         geist.variable
       )}
     >
+      <head>
+        <script
+          id="discord:component-embed"
+          type="application/json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(discordEmbed) }}
+        />
+      </head>
       <body className="min-h-svh" suppressHydrationWarning>
         <Script
           src="https://cloud.umami.is/script.js"

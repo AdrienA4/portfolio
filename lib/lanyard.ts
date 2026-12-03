@@ -38,6 +38,11 @@ export type DiscordUser = {
   global_name: string | null
   avatar: string | null
   avatar_decoration_data: AvatarDecoration | null
+  primary_guild?: {
+    identity_guild_id: string | null
+    tag: string | null
+    badge: string | null
+  } | null
 }
 
 export type DiscordStatus = "online" | "idle" | "dnd" | "offline"

@@ -17,6 +17,7 @@ import { devices, projects, socials } from "@/lib/profile"
 import { ThemedImage } from "@/components/themed-image"
 import { BatteryTooltip } from "@/components/battery-tooltip"
 import { ProjectShowcase } from "@/components/projects-hover"
+import { ClanTag } from "@/components/clan-tag"
 import { useEffect, useState } from "react"
 const USER_ID = "705914720716062751"
 
@@ -81,15 +82,22 @@ export default function Page() {
                 <StatusDot status={status} />
               </div>
 
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <h1 className="font-serif text-xl leading-none font-medium tracking-tight text-foreground">
+                  <h1 className="font-serif text-xl leading-none font-medium tracking-tight text-foreground select-none">
                     {user.global_name ?? user.username}
                   </h1>
+                  {user.primary_guild?.tag && (
+                    <ClanTag
+                      tag={user.primary_guild.tag}
+                      guildId={user.primary_guild.identity_guild_id}
+                      badge={user.primary_guild.badge}
+                    />
+                  )}
                   <CopyButton value={user.username} />
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 select-none">
                   <span className="text-sm text-muted-foreground">
                     {user.username}
                   </span>
