@@ -10,7 +10,6 @@ import {
   Battery8Regular,
   Battery9Regular,
   Battery10Regular,
-  BatteryChargeFilled,
   BatteryChargeRegular,
 } from "@fluentui/react-icons"
 import { useId } from "react"
@@ -127,21 +126,24 @@ export function BatteryIcon({
   const tone = getTone(level, charging)
 
   if (style === "windows") {
+    const levelIndex = Math.round(Math.min(100, Math.max(0, level)) / 10)
+    const Icon = windowsIcons[levelIndex]
+
     if (charging) {
       return (
         <span className={cn("relative size-5 shrink-0", className)}>
-          <BatteryChargeFilled
+          <Icon
             aria-hidden
             className="absolute inset-0 size-full text-[#a1d89f]"
           />
           <BatteryChargeRegular
             aria-hidden
-            className="absolute inset-0 size-full text-black dark:text-white"
+            className="absolute inset-0 size-full text-foreground"
           />
           <svg
             aria-hidden
             viewBox="0 0 20 20"
-            className="absolute inset-0 size-full text-black dark:text-white"
+            className="absolute inset-0 size-full text-foreground"
           >
             <path
               d="M9.37 2.18c.16-.3.63-.2.63.15V5h1.64c.2 0 .32.2.23.37L9.62 9.82c-.15.3-.62.2-.62-.15V7H7.35a.26.26 0 0 1-.22-.37z"
@@ -151,8 +153,6 @@ export function BatteryIcon({
         </span>
       )
     }
-
-    const Icon = windowsIcons[Math.round(level / 10)]
 
     return (
       <Icon aria-hidden className={cn("size-5 shrink-0", tone, className)} />
